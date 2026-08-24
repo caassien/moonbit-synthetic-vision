@@ -27,6 +27,24 @@ jobs:
       - name: Show toolchain
         run: moon version
 
+      - name: Require MoonBit stable baseline
+        shell: pwsh
+        run: |
+          $all = moon version --all
+          $all
+          $match = [regex]::Match($all, 'moonc v(\d+)\.(\d+)\.(\d+)')
+          if (-not $match.Success) {
+            throw "Unable to parse moonc version"
+          }
+          $version = [version]::new(
+            [int]$match.Groups[1].Value,
+            [int]$match.Groups[2].Value,
+            [int]$match.Groups[3].Value
+          )
+          if ($version -lt [version]"0.10.9") {
+            throw "moonc $version is older than the project baseline 0.10.9"
+          }
+
       - name: Check formatting
         run: moon fmt --check
 
@@ -48,6 +66,10 @@ jobs:
       - name: Verify generated files
         if: matrix.target == 'wasm-gc'
         run: git diff --exit-code
+
+      - name: Validate package contents
+        if: matrix.target == 'wasm-gc'
+        run: moon package --list
 
   cli:
     name: CLI smoke test

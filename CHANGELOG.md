@@ -9,6 +9,20 @@
 - Added noise, blur and occlusion transforms.
 - Added bounding boxes, keypoints, masks, optical-flow samples and manifests.
 - Added CLI preview, smoke example, tests and GitHub Actions CI.
+## 0.3.0
+
+- Added reusable convolution kernels and border modes, median/adaptive filters,
+  camera projection and radial distortion, flow fields, mask RLE, COCO-style
+  JSON records, seeded sampling, augmentation, and detection/segmentation
+  evaluation metrics.
+- Added connected components, hole filling, polygon geometry, resampling,
+  gradients, corner descriptors, calibration residuals, projective warps,
+  multi-object tracking, RGB overlays, synthetic variants, batch evaluation,
+  workload counters, reproducibility audits, and cross-validation dataset
+  plans.
+- Replaced the generated boundary matrix with compact parameterized boundary
+  tests and added cross-module regression tests.
+
 ## 0.2.0
 
 - Added image statistics, comparison metrics, morphology, edge maps, geometric

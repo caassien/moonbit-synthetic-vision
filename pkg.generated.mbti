@@ -14,11 +14,53 @@ pub fn add_uniform_noise(GrayImage, seed~ : UInt, magnitude~ : Int) -> GrayImage
 
 pub fn asset_kind_name(AssetKind) -> String
 
+pub fn assets_to_jsonl(Array[Asset]) -> String
+
+pub fn asymmetric_circle_points(Int, Int, Int, Point) -> Array[Point]
+
+pub fn audit_default_suite(Size) -> IntegrityReport
+
+pub fn augment_boxes(Array[Box2D], Size, AugmentationConfig) -> Array[Box2D]
+
+pub fn augment_image(GrayImage, AugmentationConfig) -> GrayImage
+
+pub fn augment_rect(Rect, Size, AugmentationConfig) -> Rect
+
+pub fn augment_scene(SceneOutput, AugmentationConfig) -> SceneOutput
+
+pub fn augmentation_grid(Array[UInt], Array[Int]) -> Array[AugmentationConfig]
+
+pub fn balanced_split(DatasetManifest, Int, Int) -> DatasetSplit
+
+pub fn benchmark_checksum(Array[ScenePlan]) -> UInt
+
+pub fn best_detection_threshold(Array[Box2D], Array[Box2D]) -> Int
+
+pub fn binary_fill_holes(Mask, Int) -> Mask
+
+pub fn board_coverage(Array[Point], Size) -> Int
+
 pub fn box_blur(GrayImage, Int) -> GrayImage
+
+pub fn boxes_from_rects(Array[Rect], Label, occluded? : Bool) -> Array[Box2D]
 
 pub fn calibration_board(cols~ : Int, rows~ : Int, cell~ : Int, margin? : Int) -> GrayImage
 
+pub fn calibration_points(Int, Int, Int, Point) -> Array[Point]
+
+pub fn calibration_quality(CalibrationSet, Affine2D) -> String
+
+pub fn calibration_residuals(CalibrationSet, Affine2D) -> Array[Point]
+
+pub fn check_plan_reproducibility(ScenePlan) -> ReproducibilityRecord
+
+pub fn check_suite_reproducibility(Array[ScenePlan]) -> Array[ReproducibilityRecord]
+
 pub fn checkerboard(Size, Int, dark? : Gray, light? : Gray) -> GrayImage
+
+pub fn checksum_table(Array[SceneOutput]) -> Array[ChecksumEntry]
+
+pub fn checksum_table_json(Array[SceneOutput]) -> String
 
 pub fn clamp(Int, low~ : Int, high~ : Int) -> Int
 
@@ -26,29 +68,149 @@ pub fn clamp_rect(Rect, Size) -> Rect
 
 pub fn clamp_u8(Int) -> Int
 
+pub fn color_distance(Rgb, Rgb) -> Int
+
+pub fn colorize_gray(GrayImage, Rgb, Rgb) -> RgbImage
+
+pub fn compare_regions(GrayImage, Rect, Rect) -> Int
+
+pub fn compare_scene_outputs(SceneOutput, SceneOutput) -> String
+
+pub fn compare_workloads(WorkloadCounters, WorkloadCounters) -> String
+
+pub fn component_labels(Mask, Int) -> Mask
+
+pub fn compose_flow(FlowField, FlowField) -> FlowField
+
+pub fn connected_components(Mask, Int, connectivity? : Connectivity) -> Array[Component]
+
 pub fn constant_flow(Size, Int, dx~ : Int, dy~ : Int) -> Array[FlowVector]
+
+pub fn convex_hull(Array[Point]) -> Polygon
+
+pub fn corner_response(GradientField, Int, Int, Int) -> Int
+
+pub fn cross_validation(DatasetManifest, Int, UInt) -> CrossValidationPlan
+
+pub fn dataset_difference(DatasetManifest, DatasetManifest) -> Array[Asset]
+
+pub fn dataset_intersection(DatasetManifest, DatasetManifest) -> Array[Asset]
 
 pub fn default_suite(size? : Size) -> Array[ScenePlan]
 
+pub fn default_variant_plans(UInt) -> Array[VariantPlan]
+
+pub fn describe_keypoints(GrayImage, Array[Point], Int) -> Array[PatchDescriptor]
+
+pub fn detect_bright_regions(GrayImage, Int, Int) -> Array[Box2D]
+
+pub fn detect_corners(GrayImage, Int, radius? : Int, border? : Int) -> Array[CornerFeature]
+
+pub fn detection_threshold_curve(Array[Box2D], Array[Box2D]) -> Array[ThresholdPoint]
+
 pub fn dot_grid(Size, Int, Int) -> GrayImage
+
+pub fn draw_rgb_line(RgbImage, LineSegment, Rgb) -> Unit
 
 pub fn escape_json(String) -> String
 
+pub fn estimate_affine_translation(CalibrationSet) -> CalibrationEstimate
+
+pub fn evaluate_detections(Array[Box2D], Array[Box2D], Int) -> DetectionMetrics
+
+pub fn evaluate_mask(Mask, Mask, Int) -> BinaryMetrics
+
+pub fn evaluate_scene_batch(Array[SceneOutput], Array[SceneOutput]) -> EvaluationReport
+
+pub fn evaluate_scene_pair(SceneOutput, SceneOutput) -> EvaluationReport
+
+pub fn find_runs(Array[Int], Int) -> Array[Rect]
+
+pub fn flow_angular_error_x1000(Array[FlowVector], Array[FlowVector]) -> Int
+
+pub fn flow_confidence(Array[FlowVector], Size, Int) -> GrayImage
+
+pub fn flow_consistency(Array[FlowVector], Array[FlowVector], Int) -> Int
+
+pub fn flow_coverage(FlowField) -> Int
+
+pub fn flow_curl(Array[FlowVector], Size) -> Int
+
+pub fn flow_direction_image(Array[FlowVector], Size) -> GrayImage
+
+pub fn flow_divergence(Array[FlowVector], Size) -> Int
+
 pub fn flow_endpoint(FlowVector) -> Point
+
+pub fn flow_endpoint_error(Array[FlowVector], Array[FlowVector]) -> Int
+
+pub fn flow_endpoint_error_l1(Array[FlowVector], Array[FlowVector]) -> Int
+
+pub fn flow_magnitude_image(Array[FlowVector], Size, Int) -> GrayImage
 
 pub fn flow_magnitude_l1(FlowVector) -> Int
 
 pub fn flow_mean(Array[FlowVector]) -> Point
 
+pub fn flow_to_json_summary(Array[FlowVector], Size) -> String
+
+pub fn flow_to_rgb(Array[FlowVector], Size, Int) -> RgbImage
+
 pub fn gradient(Size, horizontal? : Bool) -> GrayImage
+
+pub fn heatmap(GrayImage) -> RgbImage
+
+pub fn hsv_to_rgb(HsvPixel) -> Rgb
+
+pub fn image_checksum(GrayImage) -> UInt
+
+pub fn image_edge_density(GrayImage, Int) -> Int
+
+pub fn image_mae(GrayImage, GrayImage) -> Int
+
+pub fn image_mse(GrayImage, GrayImage) -> Int
+
+pub fn image_psnr_x1000(GrayImage, GrayImage) -> Int
+
+pub fn image_quality_report(GrayImage, GrayImage) -> String
+
+pub fn inverse_warp_by_flow(GrayImage, FlowField, Gray) -> GrayImage
+
+pub fn jitter_boxes(Array[Box2D], UInt, Int, Size) -> Array[Box2D]
+
+pub fn jitter_rect(Rect, Rng, Int, Size) -> Rect
+
+pub fn keep_largest_component(Mask, Int, connectivity? : Connectivity) -> Mask
+
+pub fn keypoints_to_annotations(Array[Point], Label, Int) -> Array[InstanceAnnotation]
 
 pub fn keypoints_visible(Array[Keypoint]) -> Int
 
 pub fn labels_in_scene(SceneOutput) -> Array[Label]
 
+pub fn line_raster(Point, Point) -> Array[Point]
+
+pub fn manifest_checksum(DatasetManifest) -> UInt
+
+pub fn manifest_shards(DatasetManifest, Int) -> Array[DatasetManifest]
+
+pub fn mask_boundary(Mask, Int) -> Mask
+
+pub fn mask_checksum(Mask) -> UInt
+
 pub fn mask_iou(Mask, Mask, Int) -> Int
 
+pub fn match_detections(Array[Box2D], Array[Box2D], Int) -> Array[DetectionMatch]
+
 pub fn max_i(Int, Int) -> Int
+
+pub fn mean_reprojection_error(CalibrationSet, Affine2D) -> Int
+
+pub fn measure_plan_workload(Array[ScenePlan]) -> WorkloadCounters
+
+pub fn measure_workload(Array[SceneOutput]) -> WorkloadCounters
+
+pub fn merge_manifests(Array[DatasetManifest], String) -> DatasetManifest
 
 pub fn min_i(Int, Int) -> Int
 
@@ -56,25 +218,107 @@ pub fn motion_blur_x(GrayImage, Int) -> GrayImage
 
 pub fn occlude(GrayImage, Rect, gray? : Gray) -> GrayImage
 
+pub fn overlay_box(RgbImage, Box2D, OverlayStyle) -> RgbImage
+
+pub fn overlay_boxes(RgbImage, Array[Box2D], OverlayStyle) -> RgbImage
+
+pub fn overlay_flow(RgbImage, Array[FlowVector], Int, Rgb) -> RgbImage
+
+pub fn overlay_keypoint(RgbImage, Point, Int, OverlayStyle) -> RgbImage
+
+pub fn overlay_keypoints(RgbImage, Array[Point], Int, OverlayStyle) -> RgbImage
+
+pub fn overlay_mask(RgbImage, Mask, Int, OverlayStyle) -> RgbImage
+
 pub fn pad3(Int) -> String
 
+pub fn pair_checksum(SyntheticPair) -> UInt
+
+pub fn pipeline_checksum(PipelineResult) -> UInt
+
+pub fn pipeline_stage_name(PipelineStage) -> String
+
+pub fn polygon_to_mask(Polygon, Size, Int) -> Mask
+
+pub fn predict_box(Track, Int) -> Box2D?
+
+pub fn project_boxes(CameraModel, Array[Box2D], Int, Size) -> Array[Box2D]
+
+pub fn project_points(CameraModel, Array[Point], Int) -> Array[Point]
+
+pub fn project_rect(CameraModel, Rect, Int) -> Rect
+
+pub fn projection_profile(GrayImage, Bool, Int) -> Array[Int]
+
 pub fn rect_grid(Size, Size) -> Array[Rect]
+
+pub fn region_summary(GrayImage, Rect) -> RegionSummary
+
+pub fn remove_small_components(Mask, Int, Int, connectivity? : Connectivity) -> Mask
 
 pub fn render_and_summarize(Array[ScenePlan]) -> Array[AnnotationSummary]
 
 pub fn render_detection_scene(ScenePlan) -> SceneOutput
 
+pub fn render_detections(GrayImage, Array[Box2D], style? : OverlayStyle) -> RgbImage
+
+pub fn render_feature_map(GrayImage, Int) -> RgbImage
+
+pub fn render_histogram(GrayImage, Int, Int) -> GrayImage
+
+pub fn render_pipeline_result(PipelineResult) -> RgbImage
+
 pub fn render_plan(ScenePlan) -> SceneOutput
+
+pub fn render_sampled_detection_scene(Size, SamplingConfig) -> SceneOutput
+
+pub fn render_scene_overlay(SceneOutput, style? : OverlayStyle) -> RgbImage
 
 pub fn render_segmentation_scene(ScenePlan) -> SceneOutput
 
 pub fn render_suite(Array[ScenePlan]) -> Array[SceneOutput]
 
+pub fn render_variant(VariantPlan, GrayImage) -> SyntheticPair
+
+pub fn render_variants(GrayImage, Array[VariantPlan]) -> Array[SyntheticPair]
+
+pub fn reproducibility_summary(Array[ScenePlan]) -> String
+
+pub fn rgb_checksum(RgbImage) -> UInt
+
+pub fn run_pipeline(GrayImage, PipelineConfig) -> PipelineResult
+
+pub fn run_pipeline_batch(Array[GrayImage], PipelineConfig) -> BatchPipelineResult
+
+pub fn sample_points(Size, SamplingConfig) -> Array[Point]
+
+pub fn sample_rects(Size, SamplingConfig, Size, Size) -> Array[Rect]
+
+pub fn sampling_manifest(Size, Array[SamplingConfig], String) -> DatasetManifest
+
+pub fn scale_flow(FlowField, Int, Int) -> FlowField
+
+pub fn scene_checksum(SceneOutput) -> UInt
+
+pub fn scene_mask_rle(SceneOutput) -> String
+
+pub fn scene_pipeline(SceneOutput, PipelineConfig) -> PipelineResult
+
 pub fn scene_to_yolo(SceneOutput) -> String
+
+pub fn scene_with_camera(SceneOutput, CameraModel, Int) -> SceneOutput
+
+pub fn scene_with_flow(SceneOutput, FlowField) -> SceneOutput
 
 pub fn scenes_manifest(Array[SceneOutput], String) -> DatasetManifest
 
+pub fn split_checksum(DatasetSplit) -> UInt
+
 pub fn split_manifest(DatasetManifest, Int, Int) -> DatasetSplit
+
+pub fn split_summary_json(DatasetSplit) -> String
+
+pub fn suite_benchmark_json(Array[ScenePlan], String) -> String
 
 pub fn suite_manifest(Array[ScenePlan], prefix? : String) -> DatasetManifest
 
@@ -82,11 +326,86 @@ pub fn summarize_scene(SceneOutput) -> AnnotationSummary
 
 pub fn target_scene(Size, seed? : UInt) -> GrayImage
 
+pub fn temporal_split(DatasetManifest, Int) -> DatasetSplit
+
+pub fn track_state_name(TrackState) -> String
+
+pub fn tracker_summaries(Tracker) -> Array[TrackSummary]
+
+pub fn tracker_to_json(Tracker) -> String
+
+pub fn tracks_to_boxes(Array[Track]) -> Array[Box2D]
+
+pub fn transform_box_projective(Projective2D, Box2D, Size) -> Box2D
+
 pub fn transform_boxes(Array[Box2D], Point, Size) -> Array[Box2D]
+
+pub fn transform_points(Affine2D, Array[Point]) -> Array[Point]
+
+pub fn transform_polygon(Affine2D, Polygon) -> Polygon
+
+pub fn translate_flow(Size, Int, Int, Int) -> FlowField
+
+pub fn validate_box(Box2D, Size) -> ValidationReport
+
+pub fn validate_calibration_grid(Array[Point], Int, Int, Int) -> ValidationReport
+
+pub fn validate_evaluation_report(EvaluationReport) -> ValidationReport
+
+pub fn validate_flow(Array[FlowVector], Size) -> ValidationReport
+
+pub fn validate_image(GrayImage, String) -> ValidationReport
+
+pub fn validate_index(AssetIndex) -> ValidationReport
+
+pub fn validate_manifest(DatasetManifest) -> ValidationReport
+
+pub fn validate_mask(Mask, String) -> ValidationReport
+
+pub fn validate_pipeline_config(PipelineConfig) -> ValidationReport
+
+pub fn validate_scene(SceneOutput) -> ValidationReport
+
+pub fn validate_scene_annotations(SceneOutput) -> ValidationReport
+
+pub fn validate_size(Size, String) -> ValidationReport
+
+pub fn validate_split(DatasetSplit) -> ValidationReport
+
+pub fn validate_suite(Array[ScenePlan]) -> ValidationReport
+
+pub fn validate_tracker_config(TrackerConfig) -> ValidationReport
+
+pub fn validate_variant_pair(SyntheticPair) -> ValidationReport
+
+pub fn validate_workload(WorkloadCounters) -> ValidationReport
+
+pub fn variant_kind_name(VariantKind) -> String
+
+pub fn variant_manifest(GrayImage, Array[VariantPlan], String) -> DatasetManifest
+
+pub fn variant_quality_report(Array[SyntheticPair]) -> String
+
+pub fn warp_by_flow(GrayImage, FlowField, Gray) -> GrayImage
 
 // Errors
 
 // Types and methods
+pub struct Affine2D {
+  a : Int
+  b : Int
+  c : Int
+  d : Int
+  tx : Int
+  ty : Int
+  scale : Int
+} derive(Eq, @debug.Debug)
+pub fn Affine2D::apply(Self, Point) -> Point
+pub fn Affine2D::compose(Self, Self) -> Self
+pub fn Affine2D::identity() -> Self
+pub fn Affine2D::inverse_apply(Self, Point) -> Point
+pub fn Affine2D::new(a~ : Int, b~ : Int, c~ : Int, d~ : Int, tx~ : Int, ty~ : Int, scale? : Int) -> Self
+
 pub struct AnnotationSummary {
   boxes : Int
   visible_keypoints : Int
@@ -105,6 +424,27 @@ pub struct Asset {
 pub fn Asset::new(name~ : String, image_path~ : String, annotation_path? : String, seed? : UInt, tags? : Array[String]) -> Self
 pub fn Asset::to_json(Self) -> String
 
+pub struct AssetIndex {
+  manifest_name : String
+  entries : Array[AssetIndexEntry]
+  shard_count : Int
+} derive(Eq, @debug.Debug)
+pub fn AssetIndex::checksum(Self) -> UInt
+pub fn AssetIndex::count(Self) -> Int
+pub fn AssetIndex::find_prefix(Self, String) -> Array[Asset]
+pub fn AssetIndex::from_manifest(DatasetManifest, shard_count? : Int) -> Self
+pub fn AssetIndex::page(Self, Int, Int) -> Array[Asset]
+pub fn AssetIndex::shard(Self, Int) -> Array[Asset]
+pub fn AssetIndex::tag_histogram(Self) -> Array[String]
+pub fn AssetIndex::with_tag(Self, String) -> Array[Asset]
+
+pub struct AssetIndexEntry {
+  ordinal : Int
+  asset : Asset
+  tag_count : Int
+  shard : Int
+} derive(Eq, @debug.Debug)
+
 pub enum AssetKind {
   Checkerboard
   Calibration
@@ -114,6 +454,54 @@ pub enum AssetKind {
   Noise
   MotionBlur
   Occlusion
+} derive(Eq, @debug.Debug)
+
+pub struct AugmentationConfig {
+  brightness : Int
+  contrast_numerator : Int
+  contrast_denominator : Int
+  noise_seed : UInt
+  noise_magnitude : Int
+  blur_radius : Int
+  rotate_quarter_turns : Int
+  flip_horizontal : Bool
+} derive(Eq, @debug.Debug)
+pub fn AugmentationConfig::identity() -> Self
+pub fn AugmentationConfig::with_contrast(Self, Int, Int) -> Self
+pub fn AugmentationConfig::with_seed(UInt, brightness? : Int, noise_magnitude? : Int, blur_radius? : Int, rotate_quarter_turns? : Int, flip_horizontal? : Bool) -> Self
+
+pub struct BatchPipelineResult {
+  results : Array[PipelineResult]
+  total_pixels : Int
+  total_components : Int
+} derive(Eq, @debug.Debug)
+pub fn BatchPipelineResult::count(Self) -> Int
+pub fn BatchPipelineResult::to_json(Self) -> String
+
+pub struct BenchmarkSnapshot {
+  name : String
+  counters : WorkloadCounters
+  stable : Bool
+} derive(Eq, @debug.Debug)
+pub fn BenchmarkSnapshot::capture(name~ : String, Array[ScenePlan]) -> Self
+pub fn BenchmarkSnapshot::to_json(Self) -> String
+
+pub struct BinaryMetrics {
+  true_positive : Int
+  false_positive : Int
+  false_negative : Int
+  true_negative : Int
+} derive(Eq, @debug.Debug)
+pub fn BinaryMetrics::f1(Self) -> Int
+pub fn BinaryMetrics::new(true_positive~ : Int, false_positive~ : Int, false_negative~ : Int, true_negative~ : Int) -> Self
+pub fn BinaryMetrics::precision(Self) -> Int
+pub fn BinaryMetrics::recall(Self) -> Int
+pub fn BinaryMetrics::specificity(Self) -> Int
+
+pub enum BorderMode {
+  Clamp
+  Reflect
+  Constant(Gray)
 } derive(Eq, @debug.Debug)
 
 pub struct Box2D {
@@ -129,6 +517,136 @@ pub fn Box2D::is_valid(Self) -> Bool
 pub fn Box2D::new(label~ : Label, rect~ : Rect, occluded? : Bool) -> Self
 pub fn Box2D::to_yolo(Self, Size) -> String
 
+pub struct CalibrationEstimate {
+  transform : Affine2D
+  observations : Int
+  error_x1000 : Int
+  valid : Bool
+} derive(Eq, @debug.Debug)
+pub fn CalibrationEstimate::new(transform~ : Affine2D, observations~ : Int, error_x1000~ : Int, valid~ : Bool) -> Self
+
+pub struct CalibrationObservation {
+  object : Point
+  image : Point
+  weight : Int
+} derive(Eq, @debug.Debug)
+pub fn CalibrationObservation::new(object~ : Point, image~ : Point, weight? : Int) -> Self
+
+pub struct CalibrationSet {
+  name : String
+  observations : Array[CalibrationObservation]
+} derive(Eq, @debug.Debug)
+pub fn CalibrationSet::add(Self, CalibrationObservation) -> Unit
+pub fn CalibrationSet::count(Self) -> Int
+pub fn CalibrationSet::image_bounds(Self) -> Rect
+pub fn CalibrationSet::new(name~ : String) -> Self
+pub fn CalibrationSet::object_bounds(Self) -> Rect
+
+pub struct CameraModel {
+  fx : Int
+  fy : Int
+  cx : Int
+  cy : Int
+  scale : Int
+} derive(Eq, @debug.Debug)
+pub fn CameraModel::new(fx~ : Int, fy~ : Int, cx~ : Int, cy~ : Int, scale? : Int) -> Self
+pub fn CameraModel::project(Self, Point, Int) -> Point
+pub fn CameraModel::scale_to(Self, Size) -> Self
+pub fn CameraModel::unproject(Self, Point, Int) -> Point
+
+pub struct ChecksumEntry {
+  name : String
+  checksum : UInt
+  pixels : Int
+  annotations : Int
+} derive(Eq, @debug.Debug)
+pub fn ChecksumEntry::from_scene(SceneOutput) -> Self
+
+pub struct ClassMetrics {
+  class_id : Int
+  mut expected : Int
+  mut actual : Int
+  mut matched : Int
+  mut mean_iou_per_1000 : Int
+} derive(Eq, @debug.Debug)
+pub fn ClassMetrics::f1(Self) -> Int
+pub fn ClassMetrics::new(class_id~ : Int) -> Self
+pub fn ClassMetrics::precision(Self) -> Int
+pub fn ClassMetrics::recall(Self) -> Int
+
+pub struct CocoAnnotationRecord {
+  id : Int
+  image_id : Int
+  category_id : Int
+  bbox : Rect
+  area : Int
+  iscrowd : Int
+} derive(Eq, @debug.Debug)
+pub fn CocoAnnotationRecord::from_box(id~ : Int, image_id~ : Int, Box2D) -> Self
+pub fn CocoAnnotationRecord::to_json(Self) -> String
+
+pub struct CocoCategory {
+  id : Int
+  name : String
+} derive(Eq, @debug.Debug)
+pub fn CocoCategory::new(id~ : Int, name~ : String) -> Self
+
+pub struct CocoDataset {
+  description : String
+  images : Array[CocoImageRecord]
+  annotations : Array[CocoAnnotationRecord]
+  categories : Array[CocoCategory]
+} derive(Eq, @debug.Debug)
+pub fn CocoDataset::add_annotation(Self, CocoAnnotationRecord) -> Unit
+pub fn CocoDataset::add_category(Self, CocoCategory) -> Unit
+pub fn CocoDataset::add_image(Self, CocoImageRecord) -> Unit
+pub fn CocoDataset::new(description~ : String) -> Self
+pub fn CocoDataset::to_json(Self) -> String
+
+pub struct CocoImageRecord {
+  id : Int
+  file_name : String
+  width : Int
+  height : Int
+} derive(Eq, @debug.Debug)
+pub fn CocoImageRecord::new(id~ : Int, file_name~ : String, width~ : Int, height~ : Int) -> Self
+pub fn CocoImageRecord::to_json(Self) -> String
+
+pub struct Component {
+  id : Int
+  area : Int
+  bounds : Rect
+  pixels : Array[Point]
+} derive(Eq, @debug.Debug)
+pub fn Component::centroid_x1000(Self) -> Point
+pub fn Component::contains(Self, Point) -> Bool
+pub fn Component::new(id~ : Int, pixels~ : Array[Point]) -> Self
+pub fn Component::perimeter(Self, connectivity? : Connectivity) -> Int
+pub fn Component::to_mask(Self, Size) -> Mask
+
+pub enum Connectivity {
+  Four
+  Eight
+} derive(Eq, @debug.Debug)
+
+pub struct CornerFeature {
+  point : Point
+  score : Int
+  response : Int
+} derive(Eq, @debug.Debug)
+pub fn CornerFeature::new(point~ : Point, score~ : Int, response~ : Int) -> Self
+
+pub struct CrossValidationPlan {
+  folds : Int
+  assignments : Array[FoldAssignment]
+} derive(Eq, @debug.Debug)
+pub fn CrossValidationPlan::add(Self, FoldAssignment) -> Unit
+pub fn CrossValidationPlan::fold(Self, Int) -> Array[String]
+pub fn CrossValidationPlan::new(folds~ : Int) -> Self
+pub fn CrossValidationPlan::to_json(Self) -> String
+pub fn CrossValidationPlan::training_fold(Self, Int) -> Array[String]
+pub fn CrossValidationPlan::valid(Self) -> Bool
+
 pub struct DatasetManifest {
   name : String
   version : String
@@ -138,6 +656,7 @@ pub fn DatasetManifest::add(Self, Asset) -> Unit
 pub fn DatasetManifest::assets_with_seed(Self, UInt) -> Array[Asset]
 pub fn DatasetManifest::filter_tag(Self, String) -> Self
 pub fn DatasetManifest::has_unique_names(Self) -> Bool
+pub fn DatasetManifest::index(Self, Int) -> AssetIndex
 pub fn DatasetManifest::new(name~ : String, version? : String) -> Self
 pub fn DatasetManifest::seeds(Self) -> Array[UInt]
 pub fn DatasetManifest::to_json(Self) -> String
@@ -151,6 +670,62 @@ pub struct DatasetSplit {
 pub fn DatasetSplit::to_manifest(Self, String, String) -> DatasetManifest
 pub fn DatasetSplit::total(Self) -> Int
 
+pub struct DetectionMatch {
+  expected_id : Int
+  actual_id : Int
+  iou_per_1000 : Int
+} derive(Eq, @debug.Debug)
+pub fn DetectionMatch::new(expected_id~ : Int, actual_id~ : Int, iou_per_1000~ : Int) -> Self
+
+pub struct DetectionMetrics {
+  matches : Int
+  expected : Int
+  actual : Int
+  mean_iou_per_1000 : Int
+} derive(Eq, @debug.Debug)
+pub fn DetectionMetrics::precision(Self) -> Int
+pub fn DetectionMetrics::recall(Self) -> Int
+pub fn DetectionMetrics::to_json(Self) -> String
+
+pub struct EvaluationReport {
+  mut images : Int
+  classes : Array[ClassMetrics]
+  mut mask : BinaryMetrics
+  mean_image_iou_per_1000 : Int
+} derive(Eq, @debug.Debug)
+pub fn EvaluationReport::add_detection_image(Self, Array[Box2D], Array[Box2D], Int) -> Unit
+pub fn EvaluationReport::add_mask_image(Self, Mask, Mask, Int) -> Unit
+pub fn EvaluationReport::macro_f1(Self) -> Int
+pub fn EvaluationReport::macro_precision(Self) -> Int
+pub fn EvaluationReport::macro_recall(Self) -> Int
+pub fn EvaluationReport::new() -> Self
+pub fn EvaluationReport::to_json(Self) -> String
+
+pub struct FlowField {
+  width : Int
+  height : Int
+  vectors : Array[FlowVector]
+} derive(Eq, @debug.Debug)
+pub fn FlowField::at(Self, Int, Int) -> FlowVector
+pub fn FlowField::constant(Size, Int, Int) -> Self
+pub fn FlowField::direction_image(Self) -> GrayImage
+pub fn FlowField::from_vectors(Size, Array[FlowVector]) -> Self
+pub fn FlowField::magnitude_image(Self) -> GrayImage
+pub fn FlowField::mean(Self) -> Point
+pub fn FlowField::new(width~ : Int, height~ : Int) -> Self
+pub fn FlowField::size(Self) -> Size
+pub fn FlowField::to_json(Self) -> String
+
+pub struct FlowStats {
+  count : Int
+  mean_dx : Int
+  mean_dy : Int
+  mean_magnitude : Int
+  max_magnitude : Int
+  out_of_bounds : Int
+} derive(Eq, @debug.Debug)
+pub fn FlowStats::from_flow(Array[FlowVector], Size) -> Self
+
 pub struct FlowVector {
   x : Int
   y : Int
@@ -158,6 +733,34 @@ pub struct FlowVector {
   dy : Int
 } derive(Eq, @debug.Debug)
 pub fn FlowVector::new(x~ : Int, y~ : Int, dx~ : Int, dy~ : Int) -> Self
+
+pub struct FoldAssignment {
+  asset_name : String
+  fold : Int
+  role : String
+} derive(Eq, @debug.Debug)
+pub fn FoldAssignment::new(asset_name~ : String, fold~ : Int, role~ : String) -> Self
+
+pub struct GradientField {
+  width : Int
+  height : Int
+  pixels : Array[GradientPixel]
+} derive(Eq, @debug.Debug)
+pub fn GradientField::direction_code(Self, Int, Int) -> Int
+pub fn GradientField::from_image(GrayImage) -> Self
+pub fn GradientField::get(Self, Int, Int) -> GradientPixel
+pub fn GradientField::in_bounds(Self, Int, Int) -> Bool
+pub fn GradientField::index(Self, Int, Int) -> Int
+pub fn GradientField::magnitude_image(Self) -> GrayImage
+pub fn GradientField::mean_magnitude(Self) -> Int
+
+pub struct GradientPixel {
+  point : Point
+  gx : Int
+  gy : Int
+  magnitude : Int
+} derive(Eq, @debug.Debug)
+pub fn GradientPixel::new(point~ : Point, gx~ : Int, gy~ : Int) -> Self
 
 pub struct Gray {
   value : Int
@@ -172,18 +775,27 @@ pub struct GrayImage {
   height : Int
   pixels : Array[Int]
 } derive(Eq, @debug.Debug)
+pub fn GrayImage::adaptive_threshold(Self, Int, Int) -> Self
 pub fn GrayImage::add_brightness(Self, Int) -> Self
+pub fn GrayImage::apply_radial_distortion(Self, RadialDistortion) -> Self
+pub fn GrayImage::blend_weighted(Self, Self, Int) -> Self
 pub fn GrayImage::bounds(Self) -> Rect
 pub fn GrayImage::close(Self, Int) -> Self
+pub fn GrayImage::constant_mean_filter(Self, Int, Int, Gray) -> Self
+pub fn GrayImage::convolve(Self, Kernel, border? : BorderMode) -> Self
 pub fn GrayImage::copy(Self) -> Self
 pub fn GrayImage::count_in_range(Self, Int, Int) -> Int
 pub fn GrayImage::count_value(Self, Int) -> Int
 pub fn GrayImage::crop(Self, Rect) -> Self
+pub fn GrayImage::crop_padded(Self, Rect, fill? : Gray) -> Self
+pub fn GrayImage::difference(Self, Self) -> Self
 pub fn GrayImage::dilate(Self, Int) -> Self
+pub fn GrayImage::downsample(Self, Int) -> Self
 pub fn GrayImage::draw_circle(Self, Point, Int, Gray) -> Unit
 pub fn GrayImage::draw_line(Self, Point, Point, Gray) -> Unit
 pub fn GrayImage::draw_rect(Self, Rect, Gray) -> Unit
 pub fn GrayImage::edge_map(Self, Int) -> Self
+pub fn GrayImage::equalize_histogram(Self) -> Self
 pub fn GrayImage::erode(Self, Int) -> Self
 pub fn GrayImage::fill_circle(Self, Point, Int, Gray) -> Unit
 pub fn GrayImage::fill_rect(Self, Rect, Gray) -> Unit
@@ -192,21 +804,35 @@ pub fn GrayImage::flip_vertical(Self) -> Self
 pub fn GrayImage::from_size(Size, fill? : Gray) -> Self
 pub fn GrayImage::get(Self, Int, Int) -> Gray
 pub fn GrayImage::histogram(Self, Int) -> Array[Int]
+pub fn GrayImage::histogram_summary(Self, bin_count? : Int) -> HistogramSummary
 pub fn GrayImage::in_bounds(Self, Int, Int) -> Bool
 pub fn GrayImage::index(Self, Int, Int) -> Int
 pub fn GrayImage::invert(Self) -> Self
+pub fn GrayImage::local_contrast(Self, Int) -> Self
 pub fn GrayImage::map(Self, (Int) -> Int) -> Self
+pub fn GrayImage::match_template(Self, Self, Int) -> Point
 pub fn GrayImage::mean(Self) -> Int
 pub fn GrayImage::mean_abs_error(Self, Self) -> Int
+pub fn GrayImage::mean_filter(Self, Int, Int, border? : BorderMode) -> Self
+pub fn GrayImage::median_filter(Self, Int, border? : BorderMode) -> Self
 pub fn GrayImage::mse_x1000(Self, Self) -> Int
 pub fn GrayImage::multiply_contrast(Self, Int, Int) -> Self
 pub fn GrayImage::new(width~ : Int, height~ : Int, fill? : Gray) -> Self
+pub fn GrayImage::normalized_convolve(Self, Kernel, border? : BorderMode) -> Self
 pub fn GrayImage::open(Self, Int) -> Self
+pub fn GrayImage::otsu_threshold(Self) -> Int
 pub fn GrayImage::pad(Self, Int, Gray) -> Self
+pub fn GrayImage::pad_with(Self, Int, fill? : Gray) -> Self
+pub fn GrayImage::percentile(Self, Int) -> Int
 pub fn GrayImage::posterize(Self, Int) -> Self
 pub fn GrayImage::psnr_x1000(Self, Self) -> Int
+pub fn GrayImage::pyramid(Self, Int) -> Array[Self]
 pub fn GrayImage::quantize(Self, Int) -> Self
+pub fn GrayImage::reflect_mean_filter(Self, Int, Int) -> Self
+pub fn GrayImage::resize(Self, Size, config? : ResampleConfig) -> Self
+pub fn GrayImage::resize_bilinear(Self, Size) -> Self
 pub fn GrayImage::resize_nearest(Self, Size) -> Self
+pub fn GrayImage::resize_nearest_resampled(Self, Size) -> Self
 pub fn GrayImage::rotate(Self, Int) -> Self
 pub fn GrayImage::rotate180(Self) -> Self
 pub fn GrayImage::rotate90_ccw(Self) -> Self
@@ -222,7 +848,28 @@ pub fn GrayImage::tile(Self, Size) -> Array[Self]
 pub fn GrayImage::to_ascii_art(Self) -> String
 pub fn GrayImage::to_pgm(Self) -> String
 pub fn GrayImage::translate(Self, Int, Int, Gray) -> Self
+pub fn GrayImage::unsharp_mask(Self, Int, Int) -> Self
 pub fn GrayImage::warp_affine_integer(Self, Point, Gray) -> Self
+pub fn GrayImage::warp_projective(Self, Projective2D, fill? : Gray) -> Self
+
+pub struct HistogramSummary {
+  bins : Array[Int]
+  total : Int
+  min : Int
+  max : Int
+} derive(Eq, @debug.Debug)
+pub fn HistogramSummary::count_at(Self, Int) -> Int
+pub fn HistogramSummary::cumulative_at(Self, Int) -> Int
+pub fn HistogramSummary::entropy_x1000(Self) -> Int
+pub fn HistogramSummary::from_image(GrayImage, bin_count? : Int) -> Self
+pub fn HistogramSummary::percentile(Self, Int) -> Int
+
+pub struct HsvPixel {
+  hue : Int
+  saturation : Int
+  value : Int
+} derive(Eq, @debug.Debug)
+pub fn HsvPixel::new(hue~ : Int, saturation~ : Int, value~ : Int) -> Self
 
 pub struct ImageStats {
   min : Int
@@ -244,6 +891,31 @@ pub struct InstanceAnnotation {
 } derive(Eq, @debug.Debug)
 pub fn InstanceAnnotation::new(id~ : Int, label~ : Label, bbox~ : Box2D, keypoints? : Array[Keypoint]) -> Self
 
+pub struct IntegrityReport {
+  checked : Int
+  stable : Int
+  unstable : Int
+  duplicate_checksums : Int
+  errors : Array[String]
+} derive(Eq, @debug.Debug)
+pub fn IntegrityReport::from_records(Array[ReproducibilityRecord]) -> Self
+pub fn IntegrityReport::to_json(Self) -> String
+pub fn IntegrityReport::valid(Self) -> Bool
+
+pub struct Kernel {
+  width : Int
+  height : Int
+  values : Array[Int]
+} derive(Eq, @debug.Debug)
+pub fn Kernel::at(Self, Int, Int) -> Int
+pub fn Kernel::box_filter(Int, Int) -> Self
+pub fn Kernel::new(width~ : Int, height~ : Int, values~ : Array[Int]) -> Self
+pub fn Kernel::scale(Self, Int, Int) -> Self
+pub fn Kernel::sharpen() -> Self
+pub fn Kernel::sobel_x() -> Self
+pub fn Kernel::sobel_y() -> Self
+pub fn Kernel::sum(Self) -> Int
+
 pub struct Keypoint {
   label : String
   point : Point
@@ -256,6 +928,15 @@ pub struct Label {
   name : String
 } derive(Eq, @debug.Debug)
 pub fn Label::new(id~ : Int, name~ : String) -> Self
+
+pub struct LineSegment {
+  start : Point
+  end : Point
+} derive(Eq, @debug.Debug)
+pub fn LineSegment::bounds(Self) -> Rect
+pub fn LineSegment::length_l1(Self) -> Int
+pub fn LineSegment::new(start~ : Point, end~ : Point) -> Self
+pub fn LineSegment::sample(Self, Int) -> Array[Point]
 
 pub struct Mask {
   width : Int
@@ -270,6 +951,81 @@ pub fn Mask::index(Self, Int, Int) -> Int
 pub fn Mask::new(width~ : Int, height~ : Int) -> Self
 pub fn Mask::set(Self, Int, Int, Int) -> Unit
 pub fn Mask::to_pgm(Self) -> String
+pub fn Mask::to_rle(Self) -> MaskRle
+
+pub struct MaskRle {
+  width : Int
+  height : Int
+  runs : Array[MaskRun]
+} derive(Eq, @debug.Debug)
+pub fn MaskRle::from_mask(Mask) -> Self
+pub fn MaskRle::pixel_count(Self, Int) -> Int
+pub fn MaskRle::to_json(Self) -> String
+
+pub struct MaskRun {
+  value : Int
+  length : Int
+} derive(Eq, @debug.Debug)
+pub fn MaskRun::new(value~ : Int, length~ : Int) -> Self
+
+pub struct OverlayStyle {
+  box_color : Rgb
+  mask_color : Rgb
+  keypoint_color : Rgb
+  line_width : Int
+  mask_alpha_per_1000 : Int
+} derive(Eq, @debug.Debug)
+pub fn OverlayStyle::default() -> Self
+pub fn OverlayStyle::new(box_color? : Rgb, mask_color? : Rgb, keypoint_color? : Rgb, line_width? : Int, mask_alpha_per_1000? : Int) -> Self
+
+pub struct PatchDescriptor {
+  center : Point
+  radius : Int
+  values : Array[Int]
+} derive(Eq, @debug.Debug)
+pub fn PatchDescriptor::distance(Self, Self) -> Int
+pub fn PatchDescriptor::from_image(GrayImage, Point, Int) -> Self
+
+pub struct PipelineConfig {
+  threshold : Int
+  radius : Int
+  minimum_component_area : Int
+  stages : Array[PipelineStage]
+} derive(Eq, @debug.Debug)
+pub fn PipelineConfig::add(Self, PipelineStage) -> Unit
+pub fn PipelineConfig::new(threshold? : Int, radius? : Int, minimum_component_area? : Int) -> Self
+pub fn PipelineConfig::with_default_stages() -> Self
+
+pub struct PipelineResult {
+  image : GrayImage
+  traces : Array[PipelineTrace]
+  components : Array[Component]
+  valid : Bool
+} derive(Eq, @debug.Debug)
+pub fn PipelineResult::component_count(Self) -> Int
+pub fn PipelineResult::new(image~ : GrayImage, traces~ : Array[PipelineTrace], components~ : Array[Component]) -> Self
+pub fn PipelineResult::stage_count(Self) -> Int
+pub fn PipelineResult::to_json(Self) -> String
+pub fn PipelineResult::trace(Self, Int) -> PipelineTrace?
+
+pub enum PipelineStage {
+  Normalize
+  Denoise
+  AdaptiveThreshold
+  Morphology
+  Edges
+  ConnectedComponents
+  Equalize
+} derive(Eq, @debug.Debug)
+
+pub struct PipelineTrace {
+  stage : PipelineStage
+  width : Int
+  height : Int
+  checksum : UInt
+  mean : Int
+} derive(Eq, @debug.Debug)
+pub fn PipelineTrace::from_image(PipelineStage, GrayImage) -> Self
 
 pub struct Point {
   x : Int
@@ -279,6 +1035,46 @@ pub fn Point::distance_l1(Self, Self) -> Int
 pub fn Point::distance_linf(Self, Self) -> Int
 pub fn Point::new(x~ : Int, y~ : Int) -> Self
 pub fn Point::translate(Self, Int, Int) -> Self
+
+pub struct Polygon {
+  points : Array[Point]
+} derive(Eq, @debug.Debug)
+pub fn Polygon::area(Self) -> Int
+pub fn Polygon::bounds(Self) -> Rect
+pub fn Polygon::centroid(Self) -> Point
+pub fn Polygon::contains(Self, Point) -> Bool
+pub fn Polygon::empty() -> Self
+pub fn Polygon::new(Array[Point]) -> Self
+pub fn Polygon::point_count(Self) -> Int
+pub fn Polygon::scale(Self, Int, Int) -> Self
+pub fn Polygon::signed_area_x2(Self) -> Int
+pub fn Polygon::translate(Self, Int, Int) -> Self
+
+pub struct Projective2D {
+  h11 : Int
+  h12 : Int
+  h13 : Int
+  h21 : Int
+  h22 : Int
+  h23 : Int
+  h31 : Int
+  h32 : Int
+  denominator : Int
+} derive(Eq, @debug.Debug)
+pub fn Projective2D::apply(Self, Point) -> Point
+pub fn Projective2D::identity() -> Self
+pub fn Projective2D::inverse_approx(Self, Point) -> Point
+pub fn Projective2D::new(h11~ : Int, h12~ : Int, h13~ : Int, h21~ : Int, h22~ : Int, h23~ : Int, h31~ : Int, h32~ : Int, denominator? : Int) -> Self
+
+pub struct RadialDistortion {
+  k1_per_100k : Int
+  k2_per_100k : Int
+  center : Point
+  radius : Int
+} derive(Eq, @debug.Debug)
+pub fn RadialDistortion::distort(Self, Point) -> Point
+pub fn RadialDistortion::new(k1_per_100k~ : Int, k2_per_100k~ : Int, center~ : Point, radius~ : Int) -> Self
+pub fn RadialDistortion::undistort(Self, Point) -> Point
 
 pub struct Rect {
   x : Int
@@ -302,30 +1098,71 @@ pub fn Rect::to_mask(Self, Size, Int) -> Mask
 pub fn Rect::translate(Self, Int, Int) -> Self
 pub fn Rect::union(Self, Self) -> Self
 
+pub struct RegionSummary {
+  rect : Rect
+  count : Int
+  min : Int
+  max : Int
+  mean_x1000 : Int
+} derive(Eq, @debug.Debug)
+pub fn RegionSummary::contrast(Self) -> Int
+
+pub struct ReproducibilityRecord {
+  name : String
+  first_checksum : UInt
+  second_checksum : UInt
+  stable : Bool
+  annotation_stable : Bool
+} derive(Eq, @debug.Debug)
+
+pub struct ResampleConfig {
+  filter : ResampleFilter
+  fill : Gray
+} derive(Eq, @debug.Debug)
+pub fn ResampleConfig::new(filter? : ResampleFilter, fill? : Gray) -> Self
+
+pub enum ResampleFilter {
+  Nearest
+  Bilinear
+  Area
+} derive(Eq, @debug.Debug)
+
 pub struct Rgb {
   r : Int
   g : Int
   b : Int
 } derive(Eq, @debug.Debug)
 pub fn Rgb::from_gray(Gray) -> Self
+pub fn Rgb::luminance(Self) -> Int
+pub fn Rgb::max_channel(Self) -> Int
+pub fn Rgb::min_channel(Self) -> Int
 pub fn Rgb::new(r~ : Int, g~ : Int, b~ : Int) -> Self
+pub fn Rgb::to_hsv(Self) -> HsvPixel
 
 pub struct RgbImage {
   width : Int
   height : Int
   pixels : Array[Rgb]
 } derive(Eq, @debug.Debug)
+pub fn RgbImage::blend(Self, Self, Int) -> Self
+pub fn RgbImage::channel(Self, Int) -> GrayImage
 pub fn RgbImage::channel_histogram(Self, Int, Int) -> Array[Int]
 pub fn RgbImage::copy(Self) -> Self
+pub fn RgbImage::crop(Self, Rect) -> Self
 pub fn RgbImage::from_gray(GrayImage) -> Self
 pub fn RgbImage::get(Self, Int, Int) -> Rgb
 pub fn RgbImage::grayscale(Self) -> GrayImage
 pub fn RgbImage::in_bounds(Self, Int, Int) -> Bool
 pub fn RgbImage::index(Self, Int, Int) -> Int
 pub fn RgbImage::invert(Self) -> Self
+pub fn RgbImage::luminance(Self) -> GrayImage
 pub fn RgbImage::map(Self, (Rgb) -> Rgb) -> Self
+pub fn RgbImage::map_channels(Self, Int, Int, Int) -> Self
+pub fn RgbImage::mean_luminance(Self) -> Int
 pub fn RgbImage::new(width~ : Int, height~ : Int, fill? : Rgb) -> Self
 pub fn RgbImage::replace_channel(Self, Int, Int) -> Self
+pub fn RgbImage::replace_color_range(Self, Gray, Gray, Rgb) -> Self
+pub fn RgbImage::resize_nearest(Self, Size) -> Self
 pub fn RgbImage::set(Self, Int, Int, Rgb) -> Unit
 pub fn RgbImage::size(Self) -> Size
 pub fn RgbImage::to_ppm(Self) -> String
@@ -340,6 +1177,21 @@ pub fn Rng::next_u32(Self) -> UInt
 pub fn Rng::range(Self, low~ : Int, high~ : Int) -> Int
 pub fn Rng::signed(Self, Int) -> Int
 
+pub struct SamplingConfig {
+  count : Int
+  seed : UInt
+  strategy : SamplingStrategy
+  margin : Int
+} derive(Eq, @debug.Debug)
+pub fn SamplingConfig::jittered(Int, UInt, Int) -> Self
+pub fn SamplingConfig::new(count~ : Int, seed~ : UInt, strategy? : SamplingStrategy, margin? : Int) -> Self
+
+pub enum SamplingStrategy {
+  Uniform
+  Grid
+  Jittered
+} derive(Eq, @debug.Debug)
+
 pub struct SceneOutput {
   plan : ScenePlan
   image : GrayImage
@@ -349,6 +1201,7 @@ pub struct SceneOutput {
 } derive(Eq, @debug.Debug)
 pub fn SceneOutput::annotation_summary(Self) -> AnnotationSummary
 pub fn SceneOutput::new(plan~ : ScenePlan, image~ : GrayImage, mask? : Mask, boxes? : Array[Box2D], flow? : Array[FlowVector]) -> Self
+pub fn SceneOutput::to_coco_json(Self) -> String
 
 pub struct ScenePlan {
   name : String
@@ -365,6 +1218,139 @@ pub struct Size {
 pub fn Size::area(Self) -> Int
 pub fn Size::is_valid(Self) -> Bool
 pub fn Size::new(width~ : Int, height~ : Int) -> Self
+
+pub struct SplitSummary {
+  training : Int
+  validation : Int
+  holdout : Int
+  unique_assets : Int
+} derive(Eq, @debug.Debug)
+pub fn SplitSummary::from_manifest(DatasetSplit) -> Self
+pub fn SplitSummary::is_disjoint(Self) -> Bool
+pub fn SplitSummary::total(Self) -> Int
+
+pub struct SyntheticPair {
+  plan : VariantPlan
+  reference : GrayImage
+  variant : GrayImage
+  flow : Array[FlowVector]
+} derive(Eq, @debug.Debug)
+pub fn SyntheticPair::new(plan~ : VariantPlan, reference~ : GrayImage, variant~ : GrayImage, flow? : Array[FlowVector]) -> Self
+
+pub struct ThresholdPoint {
+  threshold : Int
+  precision : Int
+  recall : Int
+  f1 : Int
+} derive(Eq, @debug.Debug)
+
+pub struct Track {
+  id : Int
+  label : Label
+  mut state : TrackState
+  observations : Array[TrackObservation]
+  mut missed_frames : Int
+} derive(Eq, @debug.Debug)
+pub fn Track::add(Self, TrackObservation, Int) -> Unit
+pub fn Track::age(Self) -> Int
+pub fn Track::center(Self) -> Point
+pub fn Track::last(Self) -> TrackObservation?
+pub fn Track::mark_missed(Self, Int) -> Unit
+pub fn Track::new(id~ : Int, TrackObservation) -> Self
+pub fn Track::velocity(Self) -> Point
+
+pub struct TrackObservation {
+  frame : Int
+  detection : Box2D
+  score_per_1000 : Int
+} derive(Eq, @debug.Debug)
+pub fn TrackObservation::new(frame~ : Int, detection~ : Box2D, score_per_1000? : Int) -> Self
+
+pub enum TrackState {
+  Tentative
+  Confirmed
+  Lost
+  Finished
+} derive(Eq, @debug.Debug)
+
+pub struct TrackSummary {
+  id : Int
+  label_id : Int
+  age : Int
+  state : TrackState
+  center : Point
+  velocity : Point
+} derive(Eq, @debug.Debug)
+pub fn TrackSummary::from_track(Track) -> Self
+
+pub struct Tracker {
+  config : TrackerConfig
+  mut next_id : Int
+  tracks : Array[Track]
+} derive(Eq, @debug.Debug)
+pub fn Tracker::active(Self) -> Array[Track]
+pub fn Tracker::finished(Self) -> Array[Track]
+pub fn Tracker::new(config? : TrackerConfig) -> Self
+pub fn Tracker::update(Self, Int, Array[Box2D]) -> Array[Track]
+
+pub struct TrackerConfig {
+  iou_threshold_per_1000 : Int
+  max_missed_frames : Int
+  confirmation_frames : Int
+} derive(Eq, @debug.Debug)
+pub fn TrackerConfig::new(iou_threshold_per_1000? : Int, max_missed_frames? : Int, confirmation_frames? : Int) -> Self
+
+pub struct ValidationReport {
+  mut valid : Bool
+  errors : Array[String]
+  warnings : Array[String]
+} derive(Eq, @debug.Debug)
+pub fn ValidationReport::message_count(Self) -> Int
+pub fn ValidationReport::new() -> Self
+pub fn ValidationReport::to_json(Self) -> String
+
+pub enum VariantKind {
+  Clean
+  LowLight
+  HighContrast
+  Defocused
+  SaltPepper
+  Shifted
+  Perspective
+} derive(Eq, @debug.Debug)
+
+pub struct VariantPlan {
+  name : String
+  kind : VariantKind
+  seed : UInt
+  amount : Int
+} derive(Eq, @debug.Debug)
+pub fn VariantPlan::new(name~ : String, kind~ : VariantKind, seed~ : UInt, amount? : Int) -> Self
+
+pub struct VariantQuality {
+  name : String
+  kind : VariantKind
+  mae : Int
+  mse : Int
+  flow_error : Int
+} derive(Eq, @debug.Debug)
+pub fn VariantQuality::from_pair(SyntheticPair) -> Self
+
+pub struct WorkloadCounters {
+  mut scenes : Int
+  mut pixels : Int
+  mut boxes : Int
+  mut mask_pixels : Int
+  mut flow_vectors : Int
+  mut image_checksum : UInt
+  mut annotation_checksum : UInt
+} derive(Eq, @debug.Debug)
+pub fn WorkloadCounters::add(Self, Self) -> Unit
+pub fn WorkloadCounters::add_scene(Self, SceneOutput) -> Unit
+pub fn WorkloadCounters::annotation_density_per_1000(Self) -> Int
+pub fn WorkloadCounters::empty() -> Self
+pub fn WorkloadCounters::mean_pixels(Self) -> Int
+pub fn WorkloadCounters::to_json(Self) -> String
 
 // Type aliases
 

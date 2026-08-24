@@ -1,7 +1,8 @@
 # Contributing
 
-This repository is developed as a MoonBit OSC2026 entry. Contributions should
-keep the package small, deterministic and easy to validate.
+Contributions should keep the package deterministic, dependency-light and easy
+to validate. Changes should improve reusable synthetic-vision capabilities or
+the quality of the project tooling.
 
 ## Development Checks
 
@@ -10,7 +11,8 @@ Run these commands before submitting changes:
 ```bash
 moon fmt --check
 moon check --target wasm-gc --deny-warn
-moon test --target wasm-gc
+moon test --target wasm-gc --deny-warn
+moon test --target native --deny-warn
 moon info --target wasm-gc
 git diff --exit-code
 ```
@@ -31,7 +33,9 @@ Out of scope for now:
 - Heavy dependencies that make CI or mooncakes use harder.
 - Generated assets checked into the repository without a clear purpose.
 
-## Authorship
+## Review expectations
 
-The project should keep real authorship only. Do not add placeholder,
-bot-named, or virtual contributors.
+New APIs should have focused documentation and tests. Keep generated
+interfaces in sync with moon info, avoid committing build artifacts, and
+document any third-party source, generated code, or fixture redistribution
+rights before adding it.
